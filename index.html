@@ -45,6 +45,9 @@
   section.block h2 { font-size:2em; margin:0 0 6px; }
   section.block .sub { color:var(--muted); margin:0 0 26px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+  .features { grid-template-columns:repeat(4, 1fr); }
+  @media (max-width:980px) { .features { grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:520px) { .features { grid-template-columns:1fr; } }
   .card { background:var(--card); border-radius:20px; padding:20px 22px; border:1px solid color-mix(in srgb, var(--forest) 8%, transparent); }
   .card h3 { margin:0 0 6px; font-size:1.25em; }
   .card p { margin:0; color:var(--muted); font-size:.96em; }
@@ -58,6 +61,10 @@
   .press { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
   .press img { width:100%; border-radius:16px; }
   @media (max-width:820px) { .press { grid-template-columns:1fr; } }
+  .presse-stimme { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+  .presse-stimme blockquote { margin:0; background:var(--card); border-radius:20px; padding:24px 26px 20px; border:1px solid color-mix(in srgb, var(--forest) 8%, transparent); }
+  .presse-stimme blockquote p { font-family:Georgia,serif; font-style:italic; font-size:1.3em; line-height:1.4; color:var(--forest); margin:0 0 12px; }
+  .presse-stimme cite { font-style:normal; color:var(--muted); font-size:.95em; }
   .legal { max-width:720px; margin:0 auto; padding:40px 20px 70px; }
   .legal > h2.section { font-size:1.6em; margin:40px 0 0; }
   .legal section { background:var(--card); border-radius:18px; padding:4px 22px 14px; margin-top:18px; }
@@ -87,13 +94,14 @@
 <section class="block" id="funktionen"><div class="wrap">
   <h2>Was Wochenglück anders macht</h2>
   <p class="sub">Kein weiterer Planer, der dich antreibt – sondern einer, der dir Luft lässt.</p>
-  <div class="grid">
+  <div class="grid features">
     <div class="card"><div class="ico">🌿</div><h3>Termine wie auf Papier</h3><p>Dein Apple Kalender als ruhiger Wochenplaner – mit Naturfotos, Wetter, Sonnenzeiten und einem Gedanken für jeden Tag.</p></div>
     <div class="card"><div class="ico">🖼️</div><h3>Dein Foto, dein Kalender</h3><p>Oben auf „Heute“ und in der Woche kann dein eigenes Bild stehen – zum Beispiel deine Familie. Es bleibt nur auf deinem Gerät.</p></div>
     <div class="card"><div class="ico">☕️</div><h3>Zeit für dich</h3><p>Lücken zwischen Terminen werden zu freier Zeit – mit dem sanften Vorschlag für eine kleine Pause.</p></div>
     <div class="card"><div class="ico">🫶</div><h3>Wenn alles zu viel wird</h3><p>Eine Sofort-Hilfe für Momente, in denen alles zu viel wird: startet direkt, ruhiges Bild, Atem zum Spüren – auch per Siri.</p></div>
     <div class="card"><div class="ico">🌬️</div><h3>Atemübungen &amp; Meditationen</h3><p>Gesprochene Übungen wie die 4-7-8-Atmung, Morgen-Intention, sanfte Gymnastik und Loslassen am Abend.</p></div>
     <div class="card"><div class="ico">✅</div><h3>Aufgaben ohne Druck</h3><p>„Heute“ und „Irgendwann“ – gemeinsam mit Partner oder Familie über iCloud, oder ganz für dich mit „Nur ich“. Auch Apple Erinnerungen lassen sich im Tag abhaken.</p></div>
+    <div class="card"><div class="ico">🎂</div><h3>Geburtstage im Blick</h3><p>Geburtstage aus deinem Kalender erscheinen liebevoll markiert in Tag und Woche – damit niemand vergessen wird.</p></div>
     <div class="card"><div class="ico">🌙</div><h3>Nachtuhr &amp; Bilderrahmen</h3><p>Abends eine ruhige Uhr mit Regen und sanftem Wecker, tagsüber ein Bilderrahmen für den Schreibtisch.</p></div>
   </div>
 </div></section>
@@ -115,6 +123,16 @@
     <span>Kein Konto</span><span>Keine Werbung</span><span>Kein Tracking</span><span>Kein Abo</span><span>Daten bleiben auf deinem Gerät</span><span>Deutsch &amp; Englisch</span>
   </div>
   <p class="quote">„Heute darf es leicht sein.“</p>
+</div></section>
+
+<section class="block" id="berichte"><div class="wrap">
+  <h2>Darüber wird berichtet</h2>
+  <div class="presse-stimme">
+    <blockquote>
+      <p>„Wo andere Kalender lediglich eine Lücke anzeigen, macht Wochenglück daraus ‚Zeit für dich‘.“</p>
+      <cite><b>appgefahren.de</b>, 2. Dezember 2026 · <a href="https://www.appgefahren.de/wochenglueck-ruhiger-kalender-fuer-iphone-und-apple-watch-will-den-alltag-entschleunigen-409260.html" target="_blank" rel="noopener">Zum Bericht</a></cite>
+    </blockquote>
+  </div>
 </div></section>
 
 <section class="block" id="presse"><div class="wrap">
