@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["DVBL5JX6B7.de.amiller.wochenglueck"],
+        "components": [
+          { "/": "/l/*", "comment": "Einladung zu einer gemeinsamen Aufgabenliste" },
+          { "/": "/l", "comment": "Einladung (ohne Schrägstrich)" }
+        ]
+      }
+    ]
+  }
+}

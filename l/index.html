@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Einladung – Wochenglück</title>
+<meta name="apple-itunes-app" content="app-id=6838848653">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/img/icon.png">
+<!--
+  Einladung zu einer gemeinsamen Aufgabenliste.
+  Der Link sieht so aus: https://wochenglück-app.de/l/#<Listen-Nr>.<Schlüssel>
+  Alles hinter dem # schickt der Browser nie an diese Webseite; die Seite gibt es nur an die App weiter.
+  Ist die App installiert und die Bestätigungsdatei da, öffnet sich die App direkt und diese Seite erscheint gar nicht.
+-->
+<style>
+  :root { --bg:#f6f3ec; --ink:#2f3a33; --muted:#6f7a72; --forest:#3f6b52; --card:#fffdf8; --sage:#e3ebdf; --peach:#f8e6d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c2420; --ink:#e9e4da; --muted:#a7b0a9; --forest:#9cc5ab; --card:#243029; --sage:#26342c; --peach:#2f2a25; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:linear-gradient(160deg, var(--peach), var(--bg) 50%, var(--sage));
+         color:var(--ink); font:17px/1.55 -apple-system, system-ui, sans-serif; display:flex; align-items:center; justify-content:center; }
+  main { width:100%; max-width:440px; padding:32px 22px 40px; text-align:center; }
+  .icon { width:84px; height:84px; border-radius:20px; box-shadow:0 10px 30px rgba(80,60,30,.18); }
+  h1 { font-family:"New York", Georgia, serif; font-weight:normal; color:var(--forest); font-size:1.9em; line-height:1.15; margin:18px 0 8px; }
+  p { margin:0 0 14px; }
+  .muted { color:var(--muted); font-size:.95em; }
+  .card { background:var(--card); border-radius:22px; padding:22px 20px 18px; margin-top:22px;
+          border:1px solid color-mix(in srgb, var(--forest) 10%, transparent); }
+  .btn { display:block; width:100%; padding:15px 18px; border-radius:14px; font-weight:600; font-size:1.05em;
+         text-decoration:none; margin:0 0 12px; }
+  .primary { background:var(--forest); color:var(--bg); }
+  .store { background:#000; color:#fff; }
+  @media (prefers-color-scheme: dark) { .store { background:#fff; color:#000; } }
+  .lock { margin:18px auto 0; max-width:340px; font-size:.85em; color:var(--muted); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/img/icon.png" alt="">
+  <h1 id="title">Einladung zu einer gemeinsamen Liste</h1>
+  <p id="lead">Jemand möchte Aufgaben mit dir in Wochenglück teilen.</p>
+
+  <div class="card" id="phone">
+    <a class="btn primary" id="open" href="#">In Wochenglück öffnen</a>
+    <p class="muted" id="noapp">Noch keine App? Erst Wochenglück laden, dann diesen Link noch einmal antippen.</p>
+    <a class="btn store" id="store" href="#">Wochenglück laden</a>
+  </div>
+
+  <div class="card" id="desktop" hidden>
+    <p id="desk">Öffne diesen Link bitte auf deinem iPhone oder Android-Handy.</p>
+  </div>
+
+  <div class="card" id="broken" hidden>
+    <p id="broke">Dieser Link ist unvollständig. Bitte lass dir die Einladung noch einmal schicken.</p>
+  </div>
+
+  <div class="lock" id="safe">🔒 <span id="safetext">Die Liste ist verschlüsselt. Diese Seite sieht weder Aufgaben noch Schlüssel.</span></div>
+</main>
+<script>
+(function () {
+  var en = !/^de\b/i.test(navigator.language || "de");
+  var T = en ? {
+    doc: "Invitation – Weeklyjoy",
+    title: "Invitation to a shared list",
+    lead: "Someone would like to share tasks with you in Weeklyjoy.",
+    open: "Open in Weeklyjoy",
+    noapp: "Don’t have the app yet? Get Weeklyjoy first, then tap this link again.",
+    storeIOS: "Download on the App Store",
+    storeAndroid: "Get it on Google Play",
+    desk: "Please open this link on your iPhone or Android phone.",
+    broke: "This link is incomplete. Please ask for the invitation to be sent again.",
+    safe: "The list is encrypted. This page sees neither tasks nor key."
+  } : {
+    doc: "Einladung – Wochenglück",
+    title: "Einladung zu einer gemeinsamen Liste",
+    lead: "Jemand möchte Aufgaben mit dir in Wochenglück teilen.",
+    open: "In Wochenglück öffnen",
+    noapp: "Noch keine App? Erst Wochenglück laden, dann diesen Link noch einmal antippen.",
+    storeIOS: "Im App Store laden",
+    storeAndroid: "Bei Google Play laden",
+    desk: "Öffne diesen Link bitte auf deinem iPhone oder Android-Handy.",
+    broke: "Dieser Link ist unvollständig. Bitte lass dir die Einladung noch einmal schicken.",
+    safe: "Die Liste ist verschlüsselt. Diese Seite sieht weder Aufgaben noch Schlüssel."
+  };
+  function $(id) { return document.getElementById(id); }
+  document.title = T.doc;
+  document.documentElement.lang = en ? "en" : "de";
+  ["title", "lead", "open", "noapp", "desk", "broke"].forEach(function (k) { $(k).textContent = T[k]; });
+  $("safetext").textContent = T.safe;
+
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  // Nur gültige Einladungen weitergeben: <Listen-Nr>.<Schlüssel>, beides base64url
+  var m = /^#([A-Za-z0-9_-]{16,64})\.([A-Za-z0-9_-]{40,50})$/.exec(location.hash || "");
+  if (!m) { $("phone").hidden = true; $("broken").hidden = false; return; }
+  var code = m[1] + "." + m[2];
+
+  var appStore = "https://apps.apple.com/" + (en ? "us" : "de") + "/app/id6838848653";
+  var play = "https://play.google.com/store/apps/details?id=de.amiller.wochenglueck";
+
+  if (android) {
+    // Öffnet die App; ist sie nicht installiert, geht es zu Google Play
+    $("open").href = "intent://l/" + code + "#Intent;scheme=wochenglueck;package=de.amiller.wochenglueck;S.browser_fallback_url=" +
+      encodeURIComponent(play) + ";end";
+    $("store").href = play;
+    $("store").textContent = T.storeAndroid;
+  } else if (ios) {
+    $("open").href = "wochenglueck://l/" + code;
+    $("store").href = appStore;
+    $("store").textContent = T.storeIOS;
+  } else {
+    $("phone").hidden = true;
+    $("desktop").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

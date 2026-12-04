@@ -1,0 +1,2 @@
+# GitHub Pages: den Ordner .well-known mit veröffentlichen (sonst lässt Jekyll Ordner mit Punkt weg)
+include: [".well-known"]
