@@ -42,6 +42,13 @@
   .price { font-size:.92em; color:var(--muted); }
   .notice { background:var(--card); border-left:4px solid var(--forest); border-radius:14px; padding:14px 18px; margin:16px 0 4px; max-width:34em; font-size:.95em; color:var(--ink); }
   .notice strong { color:var(--forest); }
+  /* HINWEIS-APPSTORE: Band ganz oben + auffälliger Kasten */
+  .alert-band { background:#f3d9a8; color:#4a3a1c; text-align:center; font-size:.95em; padding:10px 16px; line-height:1.4; }
+  .alert-band a { color:#4a3a1c; font-weight:600; }
+  @media (prefers-color-scheme: dark) { .alert-band { background:#5a4622; color:#f6ead2; } .alert-band a { color:#f6ead2; } }
+  .notice.strong { background:#fbefd9; border-left-color:#c8902f; font-size:1em; margin:6px 0 18px; scroll-margin-top:90px; }
+  .notice.strong .head { display:block; font-family:Georgia,serif; font-size:1.25em; color:#7a5414; margin-bottom:4px; }
+  @media (prefers-color-scheme: dark) { .notice.strong { background:#3a3021; border-left-color:#d9a54a; } .notice.strong .head { color:#f0c77a; } }
   @media (max-width:820px) { .hero .wrap { grid-template-columns:1fr; } .hero .shots img { width:42%; } }
   section.block { padding:56px 0 8px; }
   section.block h2 { font-size:2em; margin:0 0 6px; }
@@ -79,6 +86,8 @@
 </style>
 </head>
 <body>
+<!-- HINWEIS-APPSTORE -->
+<div class="alert-band">⏳ <strong>Wochenglück ist gerade für ein paar Tage nicht im App Store in Deutschland und der EU.</strong> <a href="#hinweis">Warum?</a></div>
 <header class="top"><div class="in">
   <a class="brand" href="#"><img src="img/icon.png" alt="">Wochenglück</a>
   <nav><a class="opt" href="#funktionen">Funktionen</a><a class="opt" href="#presse">Presse</a><a href="#hilfe">Hilfe</a><a href="#de">Datenschutz</a><a href="#en">English</a></nav>
@@ -89,10 +98,10 @@
     <h1>Wochenglück</h1>
     <p class="lead">Dein ruhiger Kalender –<br>für volle Wochen und leise Momente.</p>
     <p>Deine Termine aus dem Apple Kalender, so schön wie in einem Papier-Planer. Freie Zeit heißt hier „Zeit für dich“. Dazu Atempausen, eine Sofort-Hilfe für Tage, an denen alles zu viel wird, und Aufgaben ohne Druck – allein oder gemeinsam.</p>
+    <!-- HINWEIS-APPSTORE: wieder entfernen, sobald die App in der EU zurück ist -->
+    <div class="notice strong" id="hinweis"><span class="head">⏳ Gerade kurz nicht im App Store</span>Apple prüft im Moment unsere Angaben nach einem neuen EU-Gesetz. Deshalb ist Wochenglück in Deutschland, Österreich und den anderen EU-Ländern für ein paar Tage nicht zu finden – der Knopf unten führt so lange ins Leere. Wer die App schon hat, kann sie ganz normal weiter nutzen. Möchtest du Bescheid bekommen, sobald sie wieder da ist? Schreib an <a href="mailto:wochenglueck.app@gmail.com">wochenglueck.app@gmail.com</a>.</div>
     <a class="badge" href="https://apps.apple.com/de/app/id6838848653"><span style="font-size:1.6em"></span><span><small>Laden im</small>App Store</span></a>
     <div class="price">14 Tage kostenlos testen · danach einmalig 4,99 € · kein Abo</div>
-    <!-- HINWEIS-APPSTORE: wieder entfernen, sobald die App in der EU zurück ist -->
-    <div class="notice"><strong>Gerade kurz nicht im App Store.</strong> Apple prüft im Moment unsere Angaben nach einem neuen EU-Gesetz. Deshalb ist Wochenglück in Deutschland, Österreich und den anderen EU-Ländern für ein paar Tage nicht zu finden. Die App gibt es weiterhin – schau bald wieder vorbei! Wer sie schon hat, kann sie ganz normal weiter nutzen. Möchtest du Bescheid bekommen, sobald sie wieder da ist? Schreib an <a href="mailto:wochenglueck.app@gmail.com">wochenglueck.app@gmail.com</a>.</div>
   </div>
   <div class="shots"><img src="img/1-iphone-heute.jpg" alt="Wochenglück: der Tag auf einen Blick"><img src="img/2-iphone-woche.jpg" alt="Wochenglück: die Woche"></div>
 </div></div>
