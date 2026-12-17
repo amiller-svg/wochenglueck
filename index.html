@@ -45,6 +45,8 @@
   /* HINWEIS-APPSTORE: Band ganz oben + auffälliger Kasten */
   .alert-band { background:#f3d9a8; color:#4a3a1c; text-align:center; font-size:.95em; padding:10px 16px; line-height:1.4; }
   .alert-band a { color:#4a3a1c; font-weight:600; }
+  .alert-band.xmas-band { background:#e3ebdf; color:#2f3a33; } .alert-band.xmas-band a { color:#3f6b52; }
+  @media (prefers-color-scheme: dark) { .alert-band.xmas-band { background:#26342c; color:#e9e4da; } .alert-band.xmas-band a { color:#9cc5ab; } }
   @media (prefers-color-scheme: dark) { .alert-band { background:#5a4622; color:#f6ead2; } .alert-band a { color:#f6ead2; } }
   .notice.strong { background:#fbefd9; border-left-color:#c8902f; font-size:1em; margin:6px 0 18px; scroll-margin-top:90px; }
   .notice.strong .head { display:block; font-family:Georgia,serif; font-size:1.25em; color:#7a5414; margin-bottom:4px; }
@@ -87,7 +89,9 @@
 </head>
 <body>
 <!-- HINWEIS-APPSTORE -->
-<div class="alert-band">🎉 <strong>Wochenglück ist wieder im App Store – auch in Deutschland und der ganzen EU.</strong> Und bald gibt es die App auch für Android. <a href="#android">Mehr erfahren</a></div>
+<div class="alert-band xmas-band" id="xmas-band">🎄 <strong>Weihnachtsaktion: Bis Heiligabend spenden wir 100 € für Hamburger Kinder in Not – und für jeden Kauf von Wochenglück 1 € dazu.</strong> Danke, dass du mithilfst! <a href="https://apps.apple.com/de/app/id6838848653">Zur App</a></div>
+<div class="alert-band" id="news-band">🎉 <strong>Wochenglück ist wieder im App Store – auch in Deutschland und der ganzen EU.</strong> Und bald gibt es die App auch für Android. <a href="#android">Mehr erfahren</a></div>
+<script>document.getElementById(new Date() < new Date("2026-12-25T00:00:00+01:00") ? "news-band" : "xmas-band").remove();</script>
 <header class="top"><div class="in">
   <a class="brand" href="#"><img src="img/icon.png" alt="">Wochenglück</a>
   <nav><a class="opt" href="#funktionen">Funktionen</a><a class="opt" href="#presse">Presse</a><a href="#hilfe">Hilfe</a><a href="#de">Datenschutz</a><a href="#en">English</a></nav>
