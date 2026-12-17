@@ -49,6 +49,8 @@
   .alert-band { background:#f3d9a8; color:#4a3a1c; text-align:center; font-size:.95em; padding:10px 16px; line-height:1.4; }
   .alert-band a { color:#4a3a1c; font-weight:600; }
   .alert-band.xmas-band { background:#e3ebdf; color:#2f3a33; } .alert-band.xmas-band a { color:#3f6b52; }
+  .alert-band.xmas-band { display:flex; align-items:center; justify-content:center; gap:14px; }
+  .hhk-logo { flex:none; line-height:0; } .hhk-logo img { height:43px; width:auto; border-radius:6px; }
   @media (prefers-color-scheme: dark) { .alert-band.xmas-band { background:#26342c; color:#e9e4da; } .alert-band.xmas-band a { color:#9cc5ab; } }
   @media (prefers-color-scheme: dark) { .alert-band { background:#5a4622; color:#f6ead2; } .alert-band a { color:#f6ead2; } }
   .notice.strong { background:#fbefd9; border-left-color:#c8902f; font-size:1em; margin:6px 0 18px; scroll-margin-top:90px; }
@@ -92,7 +94,7 @@
 </head>
 <body>
 <!-- HINWEIS-APPSTORE -->
-<div class="alert-band xmas-band" id="xmas-band">🎄 <strong>Weihnachtsaktion: Bis Heiligabend spenden wir 100 € an Radio Hamburg Hörer helfen Kindern – und für jeden Kauf von Wochenglück 1 € dazu.</strong> Danke, dass du mithilfst! <a href="https://apps.apple.com/de/app/id6838848653">Zur App</a></div>
+<div class="alert-band xmas-band" id="xmas-band"><a class="hhk-logo" href="https://www.spenden.radiohamburg.de" target="_blank" rel="noopener"><img src="img/hoerer-helfen-kindern.png" alt="Radio Hamburg Hörer helfen Kindern e.V." width="89" height="43"></a><span>🎄 <strong>Weihnachtsaktion: Bis Heiligabend spenden wir 100 € an Radio Hamburg Hörer helfen Kindern – und für jeden Kauf von Wochenglück 1 € dazu.</strong> Danke, dass du mithilfst! <a href="https://apps.apple.com/de/app/id6838848653">Zur App</a></span></div>
 <div class="alert-band" id="news-band">🎉 <strong>Wochenglück ist wieder im App Store – auch in Deutschland und der ganzen EU.</strong> Und bald gibt es die App auch für Android. <a href="#android">Mehr erfahren</a></div>
 <script>document.getElementById(new Date() < new Date("2026-12-25T00:00:00+01:00") ? "news-band" : "xmas-band").remove();</script>
 <header class="top"><div class="in">
