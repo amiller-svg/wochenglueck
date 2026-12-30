@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Einladung – Wochenglück</title>
+<meta name="apple-itunes-app" content="app-id=6838848653">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/img/icon.png">
+<!--
+  Einladung zur Familien-Auszeit.
+  Der Link sieht so aus: https://wochenglück-app.de/a/#1.<Nr>.<Anlass>.<Beginn>.<Dauer>.<Tage>.<vorher>.<Klang>.<Name>.e
+  Alles hinter dem # schickt der Browser nie an diese Webseite; die Seite zeigt es nur an und gibt es an die App weiter.
+  Ist die App installiert und die Bestätigungsdatei da, öffnet sich die App direkt und diese Seite erscheint gar nicht.
+-->
+<style>
+  :root { --bg:#f6f3ec; --ink:#2f3a33; --muted:#6f7a72; --forest:#3f6b52; --card:#fffdf8; --sage:#e3ebdf; --peach:#f8e6d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c2420; --ink:#e9e4da; --muted:#a7b0a9; --forest:#9cc5ab; --card:#243029; --sage:#26342c; --peach:#2f2a25; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:linear-gradient(160deg, var(--peach), var(--bg) 50%, var(--sage));
+         color:var(--ink); font:17px/1.55 -apple-system, system-ui, sans-serif; display:flex; align-items:center; justify-content:center; }
+  main { width:100%; max-width:440px; padding:32px 22px 40px; text-align:center; }
+  .icon { width:84px; height:84px; border-radius:20px; box-shadow:0 10px 30px rgba(80,60,30,.18); }
+  h1 { font-family:"New York", Georgia, serif; font-weight:normal; color:var(--forest); font-size:1.9em; line-height:1.15; margin:18px 0 8px; }
+  p { margin:0 0 14px; }
+  .muted { color:var(--muted); font-size:.95em; }
+  .card { background:var(--card); border-radius:22px; padding:22px 20px 18px; margin-top:22px;
+          border:1px solid color-mix(in srgb, var(--forest) 10%, transparent); }
+  .btn { display:block; width:100%; padding:15px 18px; border-radius:14px; font-weight:600; font-size:1.05em;
+         text-decoration:none; margin:0 0 12px; }
+  .primary { background:var(--forest); color:var(--bg); }
+  .store { background:#000; color:#fff; }
+  @media (prefers-color-scheme: dark) { .store { background:#fff; color:#000; } }
+  .lock { margin:18px auto 0; max-width:340px; font-size:.85em; color:var(--muted); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="/img/icon.png" alt="">
+  <h1 id="title">Machst du mit?</h1>
+  <p id="lead">Handys weg, Zeit füreinander: Eure Handys erinnern alle zur gleichen Zeit.</p>
+
+  <div class="card" id="when" hidden>
+    <p id="what" style="font-family:'New York',Georgia,serif;font-size:1.3em;color:var(--forest);margin-bottom:4px"></p>
+    <p class="muted" id="time" style="margin:0"></p>
+  </div>
+
+  <div class="card" id="phone">
+    <a class="btn primary" id="open" href="#">In Wochenglück öffnen</a>
+    <p class="muted" id="noapp">Noch keine App? Erst Wochenglück laden und einmal öffnen, dann diesen Link noch einmal antippen. Die Familien-Auszeit ist kostenlos.</p>
+    <a class="btn store" id="store" href="#">Wochenglück laden</a>
+  </div>
+
+  <div class="card" id="desktop" hidden>
+    <p id="desk">Öffne diesen Link bitte auf deinem iPhone oder Android-Handy.</p>
+  </div>
+
+  <div class="card" id="broken" hidden>
+    <p id="broke">Dieser Link ist unvollständig. Bitte lass dir die Einladung noch einmal schicken.</p>
+  </div>
+
+  <div class="lock" id="safe">🔒 <span id="safetext">Kostenlos und ohne Anmeldung. Die Zeiten stehen nur im Link und werden nirgends gespeichert.</span></div>
+</main>
+<script>
+(function () {
+  var en = !/^de\b/i.test(navigator.language || "de");
+  var T = en ? {
+    doc: "Invitation – Weeklyjoy",
+    title: "Will you join in?",
+    lead: "Phones away, time for each other: everyone’s phone reminds them at the same time.",
+    open: "Open in Weeklyjoy",
+    noapp: "Don’t have the app yet? Get Weeklyjoy and open it once, then tap this link again. Family time is free.",
+    storeIOS: "Download on the App Store",
+    storeAndroid: "Get it on Google Play",
+    desk: "Please open this link on your iPhone or Android phone.",
+    broke: "This link is incomplete. Please ask for the invitation to be sent again.",
+    safe: "Free, with no sign-up. The times are only in the link and are not stored anywhere."
+  } : {
+    doc: "Einladung – Wochenglück",
+    title: "Machst du mit?",
+    lead: "Handys weg, Zeit füreinander: Eure Handys erinnern alle zur gleichen Zeit.",
+    open: "In Wochenglück öffnen",
+    noapp: "Noch keine App? Erst Wochenglück laden und einmal öffnen, dann diesen Link noch einmal antippen. Die Familien-Auszeit ist kostenlos.",
+    storeIOS: "Im App Store laden",
+    storeAndroid: "Bei Google Play laden",
+    desk: "Öffne diesen Link bitte auf deinem iPhone oder Android-Handy.",
+    broke: "Dieser Link ist unvollständig. Bitte lass dir die Einladung noch einmal schicken.",
+    safe: "Kostenlos und ohne Anmeldung. Die Zeiten stehen nur im Link und werden nirgends gespeichert."
+  };
+  function $(id) { return document.getElementById(id); }
+  document.title = T.doc;
+  document.documentElement.lang = en ? "en" : "de";
+  ["title", "lead", "open", "noapp", "desk", "broke"].forEach(function (k) { $(k).textContent = T[k]; });
+  $("safetext").textContent = T.safe;
+
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  // Nur gültige Einladungen weitergeben (gleiche Regeln wie in der App)
+  var m = /^#(1\.[A-Za-z0-9_-]{8,24}\.([0-3])\.(\d{1,8})\.(\d{1,3})\.(\d{1,3})\.(\d{1,2})\.[0-2]\.([A-Za-z0-9_-]{1,240})\.e)/.exec(location.hash || "");
+  var start = m && +m[3], len = m && +m[4], days = m && +m[5];
+  // Tage 0 = sofort gestartet, dann ist der Beginn in Minuten seit 1970 angegeben
+  var once = days === 0;
+  if (!m || (once ? start < 20000000 : start > 1439) || len < 5 || len > 240 || days > 127) { $("phone").hidden = true; $("broken").hidden = false; return; }
+  var code = m[1];
+
+  // Was und wann – nur als Text eingesetzt, nie als HTML
+  var what = (en ? ["Phone-free meal", "Phone-free playtime", "Out together", "Phone-free family time"]
+                 : ["Essen ohne Handy", "Spielzeit ohne Handy", "Zusammen raus", "Familien-Auszeit"])[+m[2]];
+  if (m[2] === "3" && m[7] !== "0") {
+    try {
+      var raw = atob(m[7].replace(/-/g, "+").replace(/_/g, "/"));
+      var name = new TextDecoder().decode(Uint8Array.from(raw, function (c) { return c.charCodeAt(0); })).trim().slice(0, 40);
+      if (name) what = name;
+    } catch (e) {}
+  }
+  function clock(x) {
+    return (once ? new Date(x * 60000) : new Date(2024, 0, 1, Math.floor(x / 60) % 24, x % 60)).toLocaleTimeString(en ? navigator.language : "de-DE", { hour: "numeric", minute: "2-digit" });
+  }
+  var names = en ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  var when = once ? (en ? "Just this once" : "Nur dieses Mal") : days === 127 ? (en ? "Every day" : "Jeden Tag") : names.filter(function (_, i) { return days & (1 << i); }).join(", ");
+  $("what").textContent = what;
+  $("time").textContent = when + " · " + clock(start) + (en ? " to " : " bis ") + clock(start + len) + (en ? "" : " Uhr");
+  $("when").hidden = false;
+  if (once) {
+    var over = Date.now() >= (start + len) * 60000;
+    if (over) $("title").textContent = en ? "This one is already over" : "Diese Auszeit ist schon vorbei";
+    $("lead").textContent = over ? (en ? "You’ll be in for the next one." : "Beim nächsten Mal bist du dabei.")
+      : (en ? "Your family is putting their phones away right now." : "Eure Familie legt gerade die Handys weg.");
+  }
+
+  var appStore = "https://apps.apple.com/" + (en ? "us" : "de") + "/app/id6838848653";
+  var play = "https://play.google.com/store/apps/details?id=de.amiller.wochenglueck";
+
+  if (android) {
+    // Öffnet die App; ist sie nicht installiert, geht es zu Google Play
+    $("open").href = "intent://a/" + code + "#Intent;scheme=wochenglueck;package=de.amiller.wochenglueck;S.browser_fallback_url=" +
+      encodeURIComponent(play) + ";end";
+    $("store").href = play;
+    $("store").textContent = T.storeAndroid;
+  } else if (ios) {
+    $("open").href = "wochenglueck://a/" + code;
+    $("store").href = appStore;
+    $("store").textContent = T.storeIOS;
+  } else {
+    $("phone").hidden = true;
+    $("desktop").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

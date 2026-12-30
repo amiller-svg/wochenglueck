@@ -5,7 +5,9 @@
         "appIDs": ["DVBL5JX6B7.de.amiller.wochenglueck"],
         "components": [
           { "/": "/l/*", "comment": "Einladung zu einer gemeinsamen Aufgabenliste" },
-          { "/": "/l", "comment": "Einladung (ohne Schrägstrich)" }
+          { "/": "/l", "comment": "Einladung (ohne Schrägstrich)" },
+          { "/": "/a/*", "comment": "Einladung zur Familien-Auszeit" },
+          { "/": "/a", "comment": "Familien-Auszeit (ohne Schrägstrich)" }
         ]
       }
     ]
