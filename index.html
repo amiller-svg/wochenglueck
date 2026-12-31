@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wochenglück – der ruhige Kalender für iPhone, iPad und Apple Watch</title>
-<meta name="description" content="Wochenglück zeigt deine Termine wie ein liebevoll geführter Papier-Planer – mit Naturfotos, ruhigen Worten, Atemübungen, Aufgaben ohne Druck und einem Tagebuch für schöne Momente. Kein Konto, keine Werbung, kein Abo.">
+<title>Wochenglück – der ruhige Kalender für iPhone und Android</title>
+<meta name="description" content="Wochenglück zeigt deine Termine wie ein liebevoll geführter Papier-Planer – mit Naturfotos, ruhigen Worten, Atemübungen, Aufgaben ohne Druck und einem Tagebuch für schöne Momente. Für iPhone, iPad, Apple Watch und Android. Kein Konto, keine Werbung, kein Abo.">
 <meta name="apple-itunes-app" content="app-id=6838848653">
 <meta property="og:title" content="Wochenglück – dein ruhiger Kalender">
-<meta property="og:description" content="Termine wie im Papier-Planer, freie Zeit als „Zeit für dich“, Atemübungen, Aufgaben ohne Druck und ein Tagebuch für schöne Momente. Für iPhone, iPad und Apple Watch.">
+<meta property="og:description" content="Termine wie im Papier-Planer, freie Zeit als „Zeit für dich“, Atemübungen, Aufgaben ohne Druck und ein Tagebuch für schöne Momente. Für iPhone, iPad, Apple Watch und Android.">
 <meta property="og:image" content="https://xn--wochenglck-app-nsb.de/img/wochenglueck.jpg">
 <meta property="og:type" content="website">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,6 +42,8 @@
   .badge { box-sizing:border-box; height:56px; vertical-align:top; }
   .badge.soon { background:transparent; color:var(--ink); border:1.5px dashed var(--muted); margin-left:8px; padding:0 18px; }
   .badge.soon small { opacity:.75; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 6px; } .badges .badge { margin:0; }
+  @media (max-width:440px) { .badges .badge { padding:0 15px; } }
   .badge small { display:block; font-weight:400; font-size:.72em; opacity:.85; line-height:1.1; }
   .price { font-size:.92em; color:var(--muted); }
   .notice { background:var(--card); border-left:4px solid var(--forest); border-radius:14px; padding:14px 18px; margin:16px 0 4px; max-width:34em; font-size:.95em; color:var(--ink); }
@@ -108,20 +110,20 @@
 <body>
 <!-- HINWEIS-APPSTORE -->
 <div class="alert-band xmas-band" id="xmas-band"><a class="hhk-logo" href="https://www.hoerer-helfen-kindern.de/" target="_blank" rel="noopener"><img src="img/hoerer-helfen-kindern.png" alt="Radio Hamburg Hörer helfen Kindern e.V." width="89" height="43"></a><span>🎄 <strong>Weihnachtsaktion: Bis Heiligabend spenden wir 100 € an Radio Hamburg Hörer helfen Kindern – und für jeden Kauf von Wochenglück 1 € dazu.</strong> Danke, dass du mithilfst! <a href="https://apps.apple.com/de/app/id6838848653">Zur App</a></span></div>
-<div class="alert-band news" id="news-band"><strong>Neu in Wochenglück: dein Tagebuch für schöne Momente.</strong> <a href="#momente">Ansehen</a></div>
+<div class="alert-band news" id="news-band"><strong>Neu: Wochenglück gibt es jetzt auch für Android.</strong> <a href="#android">Ansehen</a></div>
 <script>document.getElementById(new Date() < new Date("2026-12-25T00:00:00+01:00") ? "news-band" : "xmas-band").remove();</script>
 <header class="top"><div class="in">
   <a class="brand" href="#"><img src="img/icon.png" alt="">Wochenglück</a>
-  <nav><a class="opt" href="#momente">Tagebuch</a><a class="opt" href="#funktionen">Funktionen</a><a class="opt" href="#presse">Presse</a><a href="#hilfe">Hilfe</a><a href="#de">Datenschutz</a><a href="#en">English</a></nav>
+  <nav><a class="opt" href="#momente">Tagebuch</a><a class="opt" href="#funktionen">Funktionen</a><a class="opt" href="#android">Android</a><a class="opt" href="#presse">Presse</a><a href="#hilfe">Hilfe</a><a href="#de">Datenschutz</a><a href="#en">English</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
   <div>
     <h1>Wochenglück</h1>
     <p class="lead">Dein ruhiger Kalender –<br>für volle Wochen und leise Momente.</p>
-    <p>Deine Termine aus dem Apple Kalender, so schön wie in einem Papier-Planer. Freie Zeit heißt hier „Zeit für dich“. Dazu Atempausen, eine Sofort-Hilfe für Tage, an denen alles zu viel wird, und Aufgaben ohne Druck – allein oder gemeinsam. Und ein kleines Tagebuch für alles, was heute schön war.</p>
-    <a class="badge" href="https://apps.apple.com/de/app/id6838848653"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/></svg><span><small>Laden im</small>App Store</span></a><a class="badge" style="margin-left:8px;padding:0 18px" href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck"><span style="font-size:1.2em">▶</span><span><small>Jetzt bei</small>Google Play</span></a>
-    <div class="price">14 Tage kostenlos testen · danach einmalig 4,99 € · kein Abo</div>
+    <p>Deine Termine aus dem Kalender deines Handys, so schön wie in einem Papier-Planer. Freie Zeit heißt hier „Zeit für dich“. Dazu Atempausen, eine Sofort-Hilfe für Tage, an denen alles zu viel wird, und Aufgaben ohne Druck – allein oder gemeinsam. Und ein kleines Tagebuch für alles, was heute schön war.</p>
+    <div class="badges"><a class="badge" href="https://apps.apple.com/de/app/id6838848653"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/></svg><span><small>Laden im</small>App Store</span></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2.6.6C1.6 0 .5.7.5 1.9v18.2c0 1.200 1.100 1.900 2.100 1.300l15.800-9.100c1-.6 1-2 0-2.600z"/></svg><span><small>Jetzt bei</small>Google Play</span></a></div>
+    <div class="price">Für iPhone, iPad, Apple Watch und Android<br>14 Tage kostenlos testen · danach einmalig 4,99 € · kein Abo</div>
   </div>
   <div class="shots"><img src="img/de-01-heute.jpg" width="621" height="1350" alt="Wochenglück: der Tag auf einen Blick"><img src="img/de-02-woche.jpg" width="621" height="1350" alt="Wochenglück: die Woche"></div>
 </div></div>
@@ -135,7 +137,7 @@
       <li><b>Schreiben, fotografieren oder erzählen</b>Halte deinen Moment mit einem Satz, bis zu vier Fotos oder deiner Stimme fest.</li>
       <li><b>Ein Glas voller Lichter</b>Jeder Moment wird ein Licht im Glas, das sich mit den Jahreszeiten verändert. An schweren Tagen ziehst du dir eine schöne Erinnerung heraus.</li>
       <li><b>Dein Jahr als Buch</b>Aus deinen Momenten entstehen eine Monatsseite zum Teilen und ein Jahresbuch als PDF.</li>
-      <li><b>Nur für dich</b>Auf Wunsch geschützt mit Face ID, gespeichert auf deinem Gerät und in deiner eigenen iCloud. Lesen kannst du dein Tagebuch immer, auch nach der Testzeit.</li>
+      <li><b>Nur für dich</b>Auf Wunsch geschützt mit Gesicht, Fingerabdruck oder Code. Gespeichert auf deinem Gerät und, wenn du sie nutzt, in deiner eigenen iCloud oder Google-Sicherung. Lesen kannst du dein Tagebuch immer, auch nach der Testzeit.</li>
     </ul>
   </div>
 </div></section>
@@ -144,18 +146,18 @@
   <h2>Was Wochenglück anders macht</h2>
   <p class="sub">Kein weiterer Planer, der dich antreibt – sondern einer, der dir Luft lässt.</p>
   <div class="grid features">
-    <div class="card"><div class="ico">🌿</div><h3>Termine wie auf Papier</h3><p>Dein Apple Kalender als ruhiger Wochenplaner – mit Naturfotos, Wetter, Sonnenzeiten und einem Gedanken für jeden Tag.</p></div>
+    <div class="card"><div class="ico">🌿</div><h3>Termine wie auf Papier</h3><p>Dein Kalender als ruhiger Wochenplaner – mit Naturfotos, Wetter, Sonnenzeiten und einem Gedanken für jeden Tag.</p></div>
     <div class="card"><div class="ico">📸</div><h3>Termine vom Zettel</h3><p>Terminzettel abfotografieren, fertig: Datum, Uhrzeit und Ort werden eingetragen – auch mehrere Termine auf einmal. Gelesen wird direkt auf deinem Gerät.</p></div>
     <div class="card"><div class="ico">🗓️</div><h3>Monat mit Schulferien</h3><p>Ein ruhiges Monatsblatt mit den Schulferien aller 16 Bundesländer. So siehst du früh, wann Zeit füreinander ist.</p></div>
     <div class="card"><div class="ico">🖼️</div><h3>Dein Foto, dein Kalender</h3><p>Oben auf „Heute“ und in der Woche kann dein eigenes Bild stehen – zum Beispiel deine Familie. Es bleibt nur auf deinem Gerät.</p></div>
     <div class="card"><div class="ico">☕️</div><h3>Zeit für dich</h3><p>Lücken zwischen Terminen werden zu freier Zeit – mit dem sanften Vorschlag für eine kleine Pause. Mit deinen Arbeitszeiten siehst du auch, wann Feierabend ist.</p></div>
-    <div class="card"><div class="ico">🫶</div><h3>Wenn alles zu viel wird</h3><p>Eine Sofort-Hilfe für Momente, in denen alles zu viel wird: startet direkt, ruhiges Bild, Atem zum Spüren – auch per Siri.</p></div>
+    <div class="card"><div class="ico">🫶</div><h3>Wenn alles zu viel wird</h3><p>Eine Sofort-Hilfe für Momente, in denen alles zu viel wird: startet direkt, ruhiges Bild, Atem zum Spüren. Auf dem iPhone auch per Siri.</p></div>
     <div class="card"><div class="ico">🌬️</div><h3>Atemübungen &amp; Meditationen</h3><p>Gesprochene Übungen wie die 4-7-8-Atmung, Morgen-Intention, sanfte Gymnastik und Loslassen am Abend.</p></div>
     <div class="card"><div class="ico">😴</div><h3>Einschlafreisen</h3><p>Ruhige Reisen mit Naturklängen: Sommerwald, Winterhütte, Regennacht, am Meer und andere – zum sanften Einschlafen.</p></div>
-    <div class="card"><div class="ico">✅</div><h3>Aufgaben ohne Druck</h3><p>„Heute“ und „Irgendwann“ – gemeinsam mit Partner:in oder Familie, einfach per Link, oder ganz für dich mit „Nur ich“. Auch Apple Erinnerungen lassen sich im Tag abhaken.</p></div>
+    <div class="card"><div class="ico">✅</div><h3>Aufgaben ohne Druck</h3><p>„Heute“ und „Irgendwann“ – gemeinsam mit Partner:in oder Familie, einfach per Link, auch zwischen iPhone und Android. Oder ganz für dich mit „Nur ich“.</p></div>
     <div class="card"><div class="ico">🎂</div><h3>Geburtstage im Blick</h3><p>Geburtstage aus deinem Kalender erscheinen liebevoll markiert in Tag und Woche – damit niemand vergessen wird.</p></div>
     <div class="card"><div class="ico">🌙</div><h3>Nachtuhr &amp; Bilderrahmen</h3><p>Abends eine ruhige Uhr mit Regen, Meer oder Kamin und ein Wecker mit Sonnenaufgang. Tagsüber ein Bilderrahmen für den Schreibtisch.</p></div>
-    <div class="card"><div class="ico">🔒</div><h3>Deine Daten bleiben bei dir</h3><p>Termine bleiben in deinem Apple Kalender, Aufgaben und Momente auf deinem Gerät und in deiner eigenen iCloud. Kein Konto, keine Werbung, kein Tracking.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3>Deine Daten bleiben bei dir</h3><p>Termine bleiben in deinem Kalender, Aufgaben und Momente auf deinem Gerät und, wenn du sie nutzt, in deiner eigenen iCloud oder Google-Sicherung. Kein Konto, keine Werbung, kein Tracking.</p></div>
   </div>
 </div></section>
 
@@ -178,17 +180,26 @@
 
 <section class="block"><div class="wrap">
   <h2>Auf iPhone, iPad und Apple Watch</h2>
-  <p class="sub">Mit Widgets für Home- und Sperrbildschirm, Siri, Live-Aktivität und einer Aufgabenliste am Handgelenk.</p>
+  <p class="sub">Mit Widgets für Home- und Sperrbildschirm, Siri, Live-Aktivität, Apple Erinnerungen und einer Aufgabenliste am Handgelenk.</p>
   <div class="ipad"><img src="img/de-ipad-woche.jpg" width="1800" height="1350" loading="lazy" alt="Wochenglück auf dem iPad: die ganze Woche in sieben Spalten"></div>
+</div></section>
+
+<section class="block" id="android"><div class="wrap">
+  <h2>Neu: Wochenglück für Android</h2>
+  <p class="sub">Derselbe ruhige Kalender, jetzt auch für Android-Handys: mit den Terminen aus deinem Google Kalender, Widgets für den Startbildschirm und Health Connect. Aufgabenlisten kannst du zwischen iPhone und Android teilen.</p>
+  <div class="gallery">
+    <img src="img/de-android-heute.jpg" width="640" height="1292" loading="lazy" alt="Wochenglück auf Android: der Tag auf einen Blick">
+    <img src="img/de-android-woche.jpg" width="640" height="1292" loading="lazy" alt="Wochenglück auf Android: die Woche">
+    <img src="img/de-android-momente.jpg" width="640" height="1292" loading="lazy" alt="Wochenglück auf Android: das Tagebuch für schöne Momente">
+    <img src="img/de-android-ruhe.jpg" width="640" height="1292" loading="lazy" alt="Wochenglück auf Android: Atemübungen und Meditationen">
+    <img src="img/de-android-schlaf.jpg" width="640" height="1292" loading="lazy" alt="Wochenglück auf Android: Wecker mit Schlafring">
+  </div>
+  <div class="badges"><a class="badge" href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2.6.6C1.6 0 .5.7.5 1.9v18.2c0 1.200 1.100 1.900 2.100 1.300l15.800-9.100c1-.6 1-2 0-2.600z"/></svg><span><small>Jetzt bei</small>Google Play</span></a></div>
+  <p class="price">14 Tage kostenlos testen · danach einmalig 4,99 € · kein Abo</p>
   <div class="promise" style="margin-top:26px">
     <span>Kein Konto</span><span>Keine Werbung</span><span>Kein Tracking</span><span>Kein Abo</span><span>Daten bleiben auf deinem Gerät</span><span>Deutsch &amp; Englisch</span>
   </div>
   <p class="quote">„Heute darf es leicht sein.“</p>
-</div></section>
-
-<section class="block" id="android"><div class="wrap">
-  <h2>Auch für Android</h2>
-  <p class="sub">Wochenglück gibt es jetzt bei <a href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck">Google Play</a>.</p>
 </div></section>
 
 <section class="block" id="berichte"><div class="wrap">
@@ -220,7 +231,7 @@
   <div class="press">
     <div class="card">
       <h3>Kurz gesagt</h3>
-      <p>Wochenglück ist ein ruhiger Kalender für iPhone, iPad und Apple Watch. Termine aus dem Apple Kalender erscheinen wie in einem liebevoll geführten Papier-Planer, freie Zeit wird als „Zeit für dich“ gezeigt. Terminzettel lassen sich abfotografieren. Dazu gesprochene Atemübungen, Meditationen und Einschlafreisen, eine Sofort-Hilfe bei Überforderung, eine Aufgabenliste, die man teilen kann, und ein privates Tagebuch für schöne Momente. Kein Konto, keine Werbung, kein Tracking, kein Abo – 14 Tage kostenlos, danach einmalig 4,99 €.</p>
+      <p>Wochenglück ist ein ruhiger Kalender für iPhone, iPad, Apple Watch und Android. Termine aus dem eigenen Kalender erscheinen wie in einem liebevoll geführten Papier-Planer, freie Zeit wird als „Zeit für dich“ gezeigt. Terminzettel lassen sich abfotografieren. Dazu gesprochene Atemübungen, Meditationen und Einschlafreisen, eine Sofort-Hilfe bei Überforderung, eine Aufgabenliste, die man teilen kann, und ein privates Tagebuch für schöne Momente. Kein Konto, keine Werbung, kein Tracking, kein Abo – 14 Tage kostenlos, danach einmalig 4,99 €.</p>
       <p style="margin-top:14px"><b>Bilder:</b> Alle Bilder auf dieser Seite dürfen für Berichte über Wochenglück genutzt werden.<br>
       <b>Codes für die Vollversion</b> und Fragen gern per Mail: <a href="mailto:Alex-Miller@gmx.de">Alex-Miller@gmx.de</a></p>
     </div>
@@ -302,23 +313,28 @@
 <h1>Hilfe &amp; Kontakt</h1>
 <p class="sub">Support für Wochenglück</p>
 <h2>Ich sehe keine Termine</h2>
-<p>Öffne die iPhone-Einstellungen → Wochenglück → Kalender und wähle „Voller Zugriff“. Prüfe außerdem in Wochenglück unter Ruhe → Zahnrad, ob deine Kalender eingeschaltet sind.</p>
+<p><strong>Auf dem iPhone:</strong> Öffne die Einstellungen → Wochenglück → Kalender und wähle „Voller Zugriff“. Prüfe außerdem in Wochenglück unter Ruhe → Zahnrad, ob deine Kalender eingeschaltet sind.</p>
+<p><strong>Auf Android:</strong> Öffne die Einstellungen deines Handys → Apps → Wochenglück → Berechtigungen und erlaube den Kalender. Prüfe außerdem in Wochenglück über das Zahnrad, ob deine Kalender sichtbar geschaltet sind.</p>
 <h2>Es wird kein Wetter angezeigt</h2>
-<p>Erlaube Wochenglück in den Einstellungen den Standort („Beim Verwenden der App“).</p>
+<p><strong>Auf dem iPhone:</strong> Erlaube Wochenglück in den Einstellungen den Standort („Beim Verwenden der App“).</p>
+<p><strong>Auf Android:</strong> Schalte in Wochenglück über das Zahnrad „Wetter auf ‚Heute‘ zeigen“ ein und erlaube den ungefähren Standort.</p>
 <h2>Ich habe Wochenglück schon gekauft</h2>
-<p>Tippe auf der Kaufseite oder unter Ruhe → Zahnrad auf „Käufe wiederherstellen“. Der Kauf gilt für alle Geräte mit deiner Apple-ID und für deine Familie (Familienfreigabe).</p>
+<p>Tippe auf der Kaufseite oder unter Ruhe → Zahnrad auf „Käufe wiederherstellen“. Auf Apple-Geräten gilt der Kauf für alle Geräte mit deiner Apple-ID und für deine Familie (Familienfreigabe).</p>
+<p><strong>Auf Android:</strong> Öffne die Kaufseite oder das Zahnrad und tippe auf „Käufe wiederherstellen“. Der Kauf gilt auf all deinen Android-Geräten mit demselben Google-Konto.</p>
+<h2>Gilt mein Kauf auf iPhone und Android?</h2>
+<p>Nein. Apple und Google verkaufen getrennt, deshalb gilt ein Kauf aus dem App Store nicht bei Google Play und umgekehrt. Gemeinsame Aufgabenlisten funktionieren trotzdem zwischen beiden.</p>
 <h2>Jemand aus meiner Familie hat Wochenglück gekauft</h2>
-<p>Dann ist die Vollversion für dich kostenlos. Tippe auf der Kaufseite oder unter Ruhe → Zahnrad auf „In der Familie schon gekauft?“. Findet Wochenglück nichts, öffne die Einstellungen → Familie → deinen Namen → Käufe und schalte „Meine Käufe teilen“ ein, auf deinem Gerät und auf dem, mit dem gekauft wurde.</p>
+<p><strong>Auf dem iPhone und iPad:</strong> Dann ist die Vollversion für dich kostenlos. Tippe auf der Kaufseite oder unter Ruhe → Zahnrad auf „In der Familie schon gekauft?“. Findet Wochenglück nichts, öffne die Einstellungen → Familie → deinen Namen → Käufe und schalte „Meine Käufe teilen“ ein, auf deinem Gerät und auf dem, mit dem gekauft wurde.</p>
 <h2>Erstattung</h2>
-<p>Erstattungen laufen über Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<p>Käufe im App Store erstattet Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Bei Käufen über Google Play hilft Google: <a href="https://support.google.com/googleplay/answer/2479637">Erstattungen bei Google Play</a>.</p>
 <h2>Kontakt</h2>
 <p>Schreib mir gern: <a href="mailto:Alex-Miller@gmx.de">Alex-Miller@gmx.de</a></p>
 </section>
 
 <section id="en">
 <h1>Weeklyjoy</h1>
-<p><strong>Weeklyjoy</strong> is the English name of Wochenglück – the same calm calendar, fully in English, including all spoken meditations. Your Apple Calendar events look like a lovingly kept paper planner, and free time is shown as time for you. Snap a photo of an appointment card and the event is filled in. Gentle breathing exercises, sleep journeys, a morning stretch, a night clock, a shared family task list and a private diary for lovely moments are built in. No account, no ads, no tracking: try it free for 14 days, then buy once.</p>
-<p><a class="badge" href="https://apps.apple.com/us/app/id6838848653"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/></svg><span><small>Download on the</small>App Store</span></a><a class="badge soon" href="mailto:wochenglueck.app@gmail.com"><span style="font-size:1.2em">▶</span><span><small>Coming soon to</small>Google Play</span></a></p>
+<p><strong>Weeklyjoy</strong> is the English name of Wochenglück – the same calm calendar, fully in English, including all spoken meditations. Your calendar events look like a lovingly kept paper planner, and free time is shown as time for you. Snap a photo of an appointment card and the event is filled in. Gentle breathing exercises, sleep journeys, a morning stretch, a night clock, a shared family task list and a private diary for lovely moments are built in. No account, no ads, no tracking: try it free for 14 days, then buy once. For iPhone, iPad, Apple Watch and Android.</p>
+<div class="badges"><a class="badge" href="https://apps.apple.com/us/app/id6838848653"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/></svg><span><small>Download on the</small>App Store</span></a><a class="badge" href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2.6.6C1.6 0 .5.7.5 1.9v18.2c0 1.200 1.100 1.900 2.100 1.300l15.800-9.100c1-.6 1-2 0-2.600z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
   <div class="gallery">
     <img src="img/en-01-heute.jpg" width="621" height="1350" loading="lazy" alt="Today: your day with a photo and events">
     <img src="img/en-09-momente.jpg" width="621" height="1350" loading="lazy" alt="Your diary for lovely moments">
@@ -330,10 +346,18 @@
     <img src="img/en-08-nacht.jpg" width="621" height="1350" loading="lazy" alt="Night clock">
   </div>
 <h2>New: your diary for lovely moments</h2>
-<p>What was lovely today? Keep it with one sentence, up to four photos or your voice. Every moment becomes a light in a jar that changes with the seasons, and on hard days you can draw a lovely memory from it. Your moments turn into a month page to share and a yearbook as a PDF. Your diary belongs to you: protected with Face ID if you like, stored on your device and in your own iCloud. You can always read it, even after the trial.</p>
+<p>What was lovely today? Keep it with one sentence, up to four photos or your voice. Every moment becomes a light in a jar that changes with the seasons, and on hard days you can draw a lovely memory from it. Your moments turn into a month page to share and a yearbook as a PDF. Your diary belongs to you: protected with face, fingerprint or code if you like, stored on your device and, if you use it, in your own iCloud or Google backup. You can always read it, even after the trial.</p>
 
-<h2>Also for Android</h2>
-<p>Weeklyjoy is now available on <a href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck">Google Play</a>.</p>
+<h2>New: Weeklyjoy for Android</h2>
+<p>The same calm calendar, now for Android phones too: with the events from your Google Calendar, home screen widgets and Health Connect. You can share task lists between iPhone and Android.</p>
+  <div class="gallery">
+    <img src="img/en-android-heute.jpg" width="640" height="1292" loading="lazy" alt="Weeklyjoy on Android: your day at a glance">
+    <img src="img/en-android-woche.jpg" width="640" height="1292" loading="lazy" alt="Weeklyjoy on Android: your week">
+    <img src="img/en-android-momente.jpg" width="640" height="1292" loading="lazy" alt="Weeklyjoy on Android: your diary for lovely moments">
+    <img src="img/en-android-ruhe.jpg" width="640" height="1292" loading="lazy" alt="Weeklyjoy on Android: breathing exercises and meditations">
+    <img src="img/en-android-schlaf.jpg" width="640" height="1292" loading="lazy" alt="Weeklyjoy on Android: alarm with sleep ring">
+  </div>
+<div class="badges"><a class="badge" href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2.6.6C1.6 0 .5.7.5 1.9v18.2c0 1.200 1.100 1.900 2.100 1.300l15.800-9.100c1-.6 1-2 0-2.600z"/></svg><span><small>Get it on</small>Google Play</span></a></div>
 
 <h1>Privacy policy</h1>
 <p class="sub">Privacy Policy · December 2026 (version 1.3) · <a href="#help">Help &amp; contact</a></p>
@@ -406,15 +430,20 @@
 <h1>Help &amp; contact</h1>
 <p class="sub">Support for Wochenglück</p>
 <h2>I don’t see any events</h2>
-<p>Open iPhone Settings → Wochenglück → Calendars and choose “Full Access”. Also check in Wochenglück under Calm → gear icon that your calendars are switched on.</p>
+<p><strong>On iPhone:</strong> Open Settings → Wochenglück → Calendars and choose “Full Access”. Also check in Wochenglück under Calm → gear icon that your calendars are switched on.</p>
+<p><strong>On Android:</strong> Open your phone’s Settings → Apps → Weeklyjoy → Permissions and allow the calendar. Also check in Weeklyjoy via the gear icon that your calendars are visible.</p>
 <h2>No weather is shown</h2>
-<p>Allow Wochenglück to use your location in Settings (“While Using the App”).</p>
+<p><strong>On iPhone:</strong> Allow Wochenglück to use your location in Settings (“While Using the App”).</p>
+<p><strong>On Android:</strong> In Weeklyjoy, tap the gear icon, turn on “Show weather on Today” and allow your approximate location.</p>
 <h2>I already bought Wochenglück</h2>
-<p>Tap “Restore purchases” on the purchase page or under Calm → gear icon. The purchase applies to all devices with your Apple Account and to your family (Family Sharing).</p>
+<p>Tap “Restore purchases” on the purchase page or under Calm → gear icon. On Apple devices the purchase applies to all devices with your Apple Account and to your family (Family Sharing).</p>
+<p><strong>On Android:</strong> Open the purchase page or the gear icon and tap “Restore purchases”. The purchase applies to all your Android devices with the same Google Account.</p>
+<h2>Does my purchase work on both iPhone and Android?</h2>
+<p>No. Apple and Google sell separately, so a purchase from the App Store does not apply on Google Play and vice versa. Shared task lists still work between the two.</p>
 <h2>Someone in my family bought Wochenglück</h2>
-<p>Then the full version is free for you. Tap “Already bought in your family?” on the purchase page or under Calm → gear icon. If nothing is found, open Settings → Family → your name → Purchases and turn on “Share My Purchases”, on your device and on the one it was bought with.</p>
+<p><strong>On iPhone and iPad:</strong> Then the full version is free for you. Tap “Already bought in your family?” on the purchase page or under Calm → gear icon. If nothing is found, open Settings → Family → your name → Purchases and turn on “Share My Purchases”, on your device and on the one it was bought with.</p>
 <h2>Refunds</h2>
-<p>Refunds are handled by Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<p>App Store purchases are refunded by Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. For purchases on Google Play, contact Google: <a href="https://support.google.com/googleplay/answer/2479637?hl=en">Refunds on Google Play</a>.</p>
 <h2>Contact</h2>
 <p>Feel free to write to me: <a href="mailto:Alex-Miller@gmx.de">Alex-Miller@gmx.de</a></p>
 </section>
@@ -431,12 +460,12 @@ Deutschland</p>
 <h2>Verantwortlich für den Inhalt</h2>
 <p>Alex Miller, Anschrift wie oben (§ 18 Abs. 2 Medienstaatsvertrag)</p>
 <h2>Verbraucherstreitbeilegung</h2>
-<p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Käufe der App wickelt Apple über den App Store ab.</p>
+<p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Käufe der App wickelt Apple über den App Store ab, auf Android Google über Google Play.</p>
 <h2>Bildnachweise</h2>
 <p>Naturfotos: Unsplash (Unsplash-Lizenz). Logo appgefahren.de mit freundlicher Erlaubnis von appgefahren.de.</p>
 </section>
 </div>
 
-<footer>Wochenglück · Alex Miller · Winsen (Luhe) · <a href="https://apps.apple.com/de/app/id6838848653">App Store</a> · <a href="#impressum">Impressum</a> · <a href="#de">Datenschutz</a> · <a href="#hilfe">Hilfe</a><br>Fotos in der App: Unsplash</footer>
+<footer>Wochenglück · Alex Miller · Winsen (Luhe) · <a href="https://apps.apple.com/de/app/id6838848653">App Store</a> · <a href="https://play.google.com/store/apps/details?id=de.amiller.wochenglueck">Google Play</a> · <a href="#impressum">Impressum</a> · <a href="#de">Datenschutz</a> · <a href="#hilfe">Hilfe</a><br>Fotos in der App: Unsplash</footer>
 </body>
 </html>
